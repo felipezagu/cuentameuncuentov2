@@ -20,6 +20,7 @@ UPLOADS_DIR = BASE_DIR / "uploads"
 DATA_DIR = BASE_DIR / "data"
 
 templates = Jinja2Templates(directory=str(FRONTEND_DIR / "templates"))
+templates.env.globals["site_url"] = SITE_URL
 
 
 def env_flag(name: str) -> bool:
