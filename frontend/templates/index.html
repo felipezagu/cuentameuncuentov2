@@ -71,6 +71,18 @@
     <div id="contenedor-por-categoria"></div>
   </section>
 
+  {% if indice %}
+  {# Índice en HTML: los buscadores encuentran todos los cuentos sin ejecutar JavaScript #}
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8" aria-labelledby="indice-title">
+    <h2 id="indice-title" class="font-fredoka text-xl sm:text-2xl font-bold kid-text-main">📚 Todos los cuentos de la A a la Z</h2>
+    <ul class="story-index mt-3">
+      {% for c in indice %}
+      <li><a href="/cuento/{{ c.id }}"><strong>{{ c.titulo }}</strong></a>{% if c.descripcion %} — {{ c.descripcion }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
     <h2 class="font-fredoka text-xl sm:text-2xl font-bold kid-text-main">Preguntas frecuentes</h2>
     <div class="mt-3 space-y-2">

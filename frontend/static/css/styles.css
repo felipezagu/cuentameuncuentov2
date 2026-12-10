@@ -3766,3 +3766,36 @@ body.dark-mode .crea-head__sub {
     animation: none;
   }
 }
+
+
+/* Texto completo del cuento e índice A–Z (contenido en HTML para buscadores) */
+.story-fulltext p {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.story-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.4rem 1.5rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.story-index a {
+  color: #fde68a;
+  text-decoration: none;
+}
+
+.story-index a:hover {
+  text-decoration: underline;
+}
+
+body:not(.dark-mode) .story-index {
+  color: #334155;
+}
+
+body:not(.dark-mode) .story-index a {
+  color: #6d28d9;
+}

@@ -1,4 +1,5 @@
 """Páginas públicas del sitio (inicio, cuento, legales, contacto, SEO)."""
+import json
 import os
 import re
 import smtplib
@@ -49,11 +50,56 @@ async def manifest():
     return FileResponse(STATIC_DIR / "manifest.webmanifest", media_type="application/manifest+json")
 
 
+def _catalog_index() -> list[dict]:
+    """Lista liviana de cuentos para el índice A–Z que va en el HTML (lo ven buscadores y AdSense)."""
+    db = SessionLocal()
+    try:
+        rows = db.query(Story.id, Story.titulo, Story.descripcion, Story.categoria).all()
+        return sorted(
+            ({"id": r[0], "titulo": r[1], "descripcion": r[2] or "", "categoria": r[3] or ""} for r in rows),
+            key=lambda x: x["titulo"].casefold(),
+        )
+    except Exception:
+        return []
+    finally:
+        db.close()
+
+
+def _story_context(story_id: int) -> dict | None:
+    """Datos del cuento para renderizarlo en el servidor (título, texto, preguntas)."""
+    db = SessionLocal()
+    try:
+        s = db.get(Story, story_id)
+        if s is None:
+            return None
+        escenas = [e.texto for e in s.escenas if (e.texto or "").strip()]
+        palabras = sum(len(t.split()) for t in escenas)
+        try:
+            preguntas = json.loads(s.preguntas) if s.preguntas else []
+        except (TypeError, json.JSONDecodeError):
+            preguntas = []
+        return {
+            "id": s.id,
+            "titulo": s.titulo,
+            "descripcion": s.descripcion or "",
+            "portada": s.portada or "",
+            "categoria": s.categoria or "Cuento",
+            "autor": s.autor or "",
+            "escenas": escenas,
+            "palabras": palabras,
+            "minutos": max(1, round(palabras / 110)),  # lectura en voz alta pausada
+            "preguntas": [q for q in preguntas if isinstance(q, dict) and q.get("p")],
+            "voces": [n.voz for n in s.narraciones],
+        }
+    finally:
+        db.close()
+
+
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     if stats_enabled():
         run_in_background(bump_daily_visits)
-    return _page(request, "index.html")
+    return _page(request, "index.html", indice=_catalog_index())
 
 
 def _resolve_story_alias(story_id: int) -> int | None:
@@ -74,9 +120,15 @@ async def story_page(request: Request, story_id: int):
     if new_id is not None:
         # Las URLs antiguas (una por voz) redirigen al cuento unificado.
         return RedirectResponse(url=f"/cuento/{new_id}", status_code=301)
+    story = _story_context(story_id)
+    if story is None:
+        # 404 real (antes la página vacía respondía 200 y Google la veía como contenido sin valor)
+        return templates.TemplateResponse(
+            "404.html", {"request": request, "adsense_enabled": False}, status_code=404
+        )
     if stats_enabled():
         run_in_background(lambda: bump_story_read(story_id))
-    return _page(request, "story.html", story_id=story_id)
+    return _page(request, "story.html", story_id=story_id, story=story)
 
 
 @router.get("/acerca", response_class=HTMLResponse)

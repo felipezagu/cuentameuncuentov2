@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Página no encontrada — Cuéntame un Cuento{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="max-w-xl mx-auto px-4 py-16 text-center">
+  <p class="text-6xl" aria-hidden="true">📚❓</p>
+  <h1 class="mt-4 font-fredoka text-3xl font-bold kid-text-main">Este cuento no está en la biblioteca</h1>
+  <p class="mt-2 kid-text-main">Puede que el enlace esté mal escrito o que el cuento se haya movido.</p>
+  <a href="/#catalogo" class="home-cta home-cta--crea mt-6">Ver todos los cuentos</a>
+</section>
+{% endblock %}
