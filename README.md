@@ -131,6 +131,17 @@ El aspecto visual vive en `frontend/static/css/theme.css` (se carga al final y m
 colores y tipografías como variables CSS al inicio del archivo, modo noche por defecto y modo día.
 Tipografías autoalojadas en `frontend/static/fonts/` (Grandstander para títulos, Lexend para texto).
 
+## Portadas
+
+Las portadas se generan a partir de la primera ilustración propia de cada cuento más su título
+(no se usan portadas de libros ni películas comerciales):
+
+```bash
+python scripts/generar_portadas.py --fuente /ruta/a/Grandstander-800.ttf
+```
+
+Para usar otra escena en un cuento, agrega `"portada_escena": 2` a ese cuento en `cuentos.json`.
+
 ## Imágenes
 
 Las ilustraciones están en **WebP** (≈ 8 veces más livianas que los PNG originales: de 208 MB a 24 MB).
