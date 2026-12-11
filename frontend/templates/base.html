@@ -15,13 +15,12 @@
   <meta property="og:description" content="{{ _page_desc | trim }}">
   <meta property="og:image" content="{{ site_url }}/static/img/icon-512.png">
   {% endblock %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/static/fonts/grandstander-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" sizes="192x192" href="/static/img/icon-192.png">
   <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#1e1b4b">
+  <meta name="theme-color" content="#151238">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Cuentos">
   {% set _path = request.url.path if request is defined else "" %}
@@ -30,67 +29,58 @@
   {% endif %}
   <link rel="stylesheet" href="/static/css/styles.css?v=50">
   {# Tailwind va después de styles.css: así se comportaba el CDN (inyectaba sus estilos al final) #}
-  <link rel="stylesheet" href="/static/css/tailwind.css?v=3">
+  <link rel="stylesheet" href="/static/css/tailwind.css?v=4">
+  {# Tema visual (colores, tipografías, forma de tarjetas y botones). Va al final para mandar sobre lo anterior. #}
+  <link rel="stylesheet" href="/static/css/theme.css?v=1">
 </head>
-<body class="min-h-screen font-nunito kid-body app-body" id="body-bg">
-  <div class="bg-magic" aria-hidden="true"></div>
-  <div id="bg-layer" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></div>
-  <div id="bubbles-layer" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></div>
-  <div id="stars-layer" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></div>
+<body class="min-h-screen kid-body app-body dark-mode" id="body-bg">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
   <div class="min-h-screen flex flex-col relative z-10">
-    <header class="kid-header app-header px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-3">
-      <a href="/" class="kid-home-link flex items-center gap-3 min-w-0">
-        <div class="kid-logo kid-logo--brand flex items-center justify-center overflow-hidden shrink-0">
-          <img
-            src="/static/img/logo.webp"
-            alt=""
-            class="kid-logo-img"
-            width="240"
-            height="64"
-            decoding="async"
-          />
-        </div>
-        <div class="leading-tight min-w-0">
-          <p class="font-fredoka font-bold text-lg sm:text-xl kid-title truncate">Cuéntame un Cuento</p>
-          <p class="text-xs kid-tagline hidden sm:block">Cuentos con karaoke para pequeños lectores</p>
-        </div>
+    <header class="site-header">
+      <a href="/" class="site-brand" aria-label="Cuéntame un Cuento, inicio">
+        <img src="/static/img/logo.webp" alt="" class="site-brand__logo" width="240" height="64" decoding="async">
+        <span class="site-brand__name">Cuéntame un Cuento</span>
       </a>
-      <nav class="flex items-center gap-1 sm:gap-2 shrink-0" aria-label="Principal">
-        <a href="/#catalogo" class="app-nav-link">Catálogo</a>
-        <a href="/crea-tu-cuento" class="app-nav-link app-nav-link--crea">✨ <span class="hidden sm:inline">Crea tu cuento</span></a>
-        <a href="/acerca" class="app-nav-link">Acerca</a>
-        <a href="/contacto" class="app-nav-link">Contacto</a>
-        <button id="btn-install-app" type="button" class="app-nav-link app-install-btn hidden" title="Instalar como app">
-          ⬇ <span class="hidden sm:inline">Instalar</span>
-        </button>
-        <button id="toggle-theme" type="button" class="kid-btn-night px-3 py-2 rounded-xl shadow-sm transition text-xs sm:text-sm font-semibold" aria-label="Cambiar tema">
-          🌙
-        </button>
+      <nav class="site-nav" aria-label="Principal">
+        {% set _p = request.url.path if request is defined else "" %}
+        <a href="/#catalogo" class="site-nav__link"><span class="site-nav__icon" aria-hidden="true">📚</span><span class="site-nav__text">Cuentos</span></a>
+        <a href="/guias" class="site-nav__link{% if _p.startswith('/guias') %} is-current{% endif %}"><span class="site-nav__icon" aria-hidden="true">💡</span><span class="site-nav__text">Guías</span></a>
+        <a href="/acerca" class="site-nav__link site-nav__link--wide{% if _p == '/acerca' %} is-current{% endif %}"><span class="site-nav__text">Acerca</span></a>
+        <a href="/crea-tu-cuento" class="site-nav__cta"><span aria-hidden="true">✨</span> <span class="site-nav__text">Crea tu cuento</span></a>
+        <button id="btn-install-app" type="button" class="site-nav__icon-btn hidden" title="Instalar como app" aria-label="Instalar como app">⬇</button>
+        <button id="toggle-theme" type="button" class="site-nav__icon-btn" aria-label="Cambiar entre modo día y modo noche">🌙</button>
         {% block header_actions %}{% endblock %}
       </nav>
     </header>
 
-    <main class="flex-1 w-full">
+    <main class="flex-1 w-full" id="contenido">
       {% block content %}{% endblock %}
     </main>
 
-    <footer class="app-footer px-4 sm:px-8 py-6 text-center text-xs sm:text-sm kid-footer">
-      <p class="font-semibold opacity-90">Hecho con ♥ para pequeños grandes lectores</p>
-      <p class="mt-1 opacity-75">cuentameuncuento.cl — cuentos infantiles interactivos</p>
-      <div class="mt-3 flex items-center justify-center gap-3 sm:gap-4 flex-wrap text-[12px]">
-        <a href="/acerca" class="underline hover:no-underline">Acerca</a>
-        <a href="/contacto" class="underline hover:no-underline">Contacto</a>
-        <a href="/privacidad" class="underline hover:no-underline">Privacidad</a>
-        <a href="/terminos" class="underline hover:no-underline">Términos</a>
+    <footer class="site-footer">
+      <svg class="site-footer__hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hill hill--far" d="M0 80 C 240 20 420 110 720 60 C 1000 15 1200 100 1440 50 L1440 120 L0 120Z"/>
+        <path class="hill hill--near" d="M0 100 C 300 50 520 120 800 85 C 1080 50 1260 115 1440 90 L1440 120 L0 120Z"/>
+      </svg>
+      <div class="site-footer__body">
+        <p class="site-footer__brand">Cuéntame un Cuento</p>
+        <p class="site-footer__tag">Cuentos infantiles para leer y escuchar. Hecho en Chile.</p>
+        <nav class="site-footer__links" aria-label="Pie de página">
+          <a href="/#catalogo">Cuentos</a>
+          <a href="/crea-tu-cuento">Crea tu cuento</a>
+          <a href="/guias">Guías para familias</a>
+          <a href="/acerca">Acerca</a>
+          <a href="/contacto">Contacto</a>
+          <a href="/privacidad">Privacidad</a>
+          <a href="/terminos">Términos</a>
+        </nav>
       </div>
     </footer>
   </div>
 
   <audio id="ambient-sound" loop class="hidden"></audio>
 
-  <script src="/static/js/background.js?v=2"></script>
-  <script src="/static/js/home_background.js"></script>
-  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/theme.js?v=2"></script>
   <script src="/static/js/pwa.js?v=1"></script>
   {% block scripts %}{% endblock %}
 </body>

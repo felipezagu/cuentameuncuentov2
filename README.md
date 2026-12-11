@@ -119,6 +119,18 @@ navegador ("Mis cuentos creados").
   tope de gasto; al superarlo, o si la IA falla, se usan las plantillas automáticamente.
   Con IA aparece además un campo "¿Tienes una idea?" para que el niño proponga algo propio.
 
+## Guías para familias y docentes (`/guias`)
+
+Artículos originales del sitio (contenido propio, importante para AdSense y para buscadores).
+Están en `backend/guias.py`: para agregar una guía, copia un bloque de la lista `GUIAS` y cambia el `slug`.
+Aparecen solas en `/guias`, en la portada (las 3 primeras) y en `sitemap.xml`.
+
+## Diseño
+
+El aspecto visual vive en `frontend/static/css/theme.css` (se carga al final y manda sobre `styles.css`):
+colores y tipografías como variables CSS al inicio del archivo, modo noche por defecto y modo día.
+Tipografías autoalojadas en `frontend/static/fonts/` (Grandstander para títulos, Lexend para texto).
+
 ## Imágenes
 
 Las ilustraciones están en **WebP** (≈ 8 veces más livianas que los PNG originales: de 208 MB a 24 MB).
