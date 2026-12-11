@@ -10,10 +10,22 @@
       document.body.classList.remove("dark-mode");
       btn.textContent = "🌙";
     }
-    window.localStorage.setItem("cuc_theme", mode);
+    btn.setAttribute("aria-label", mode === "dark" ? "Cambiar a modo día" : "Cambiar a modo noche");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "dark" ? "#151238" : "#fff6e3");
+    try {
+      window.localStorage.setItem("cuc_theme", mode);
+    } catch (e) {
+      // sin storage
+    }
   };
 
-  const stored = window.localStorage.getItem("cuc_theme");
+  let stored = null;
+  try {
+    stored = window.localStorage.getItem("cuc_theme");
+  } catch (e) {
+    stored = null;
+  }
   if (stored === "dark" || stored === "light") {
     apply(stored);
   } else {

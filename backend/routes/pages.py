@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 
 from ..config import SITE_URL, STATIC_DIR, templates
 from ..database import SessionLocal
+from ..guias import GUIAS
 from ..models import DailyStat, Story, StoryAlias, StoryStat
 from ..stats import bump_daily_visits, bump_story_read, run_in_background, stats_enabled
 
@@ -99,7 +100,7 @@ def _story_context(story_id: int) -> dict | None:
 async def home(request: Request):
     if stats_enabled():
         run_in_background(bump_daily_visits)
-    return _page(request, "index.html", indice=_catalog_index())
+    return _page(request, "index.html", indice=_catalog_index(), guias=GUIAS)
 
 
 def _resolve_story_alias(story_id: int) -> int | None:
@@ -236,7 +237,8 @@ async def robots_txt():
 
 @router.get("/sitemap.xml")
 async def sitemap_xml():
-    urls = [f"{SITE_URL}/" + p for p in ("", "crea-tu-cuento", "acerca", "contacto", "privacidad", "terminos")]
+    urls = [f"{SITE_URL}/" + p for p in ("", "crea-tu-cuento", "guias", "acerca", "contacto", "privacidad", "terminos")]
+    urls += [f"{SITE_URL}/guias/{g['slug']}" for g in GUIAS]
     db = SessionLocal()
     try:
         urls += [f"{SITE_URL}/cuento/{sid}" for (sid,) in db.query(Story.id).order_by(Story.id)]

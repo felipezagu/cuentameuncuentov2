@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Guías de lectura infantil para familias y docentes | Cuéntame un Cuento{% endblock %}
+{% block meta_description %}Consejos prácticos para ayudar a los niños a aprender a leer: rutinas, preguntas de comprensión, lectura en voz alta e ideas para la sala de clases.{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <header class="page-head">
+    <h1 class="page-title">Guías para familias y docentes</h1>
+    <p class="page-lead">Ideas prácticas para acompañar a niñas y niños mientras aprenden a leer. Se leen en cinco minutos y se pueden aplicar hoy.</p>
+  </header>
+  <div class="guia-grid guia-grid--all">
+    {% for g in guias %}
+    <a href="/guias/{{ g.slug }}" class="guia-card guia-card--{{ g.color }}">
+      <span class="guia-card__emoji" aria-hidden="true">{{ g.emoji }}</span>
+      <h2 class="guia-card__title">{{ g.titulo }}</h2>
+      <p class="guia-card__text">{{ g.resumen }}</p>
+      <span class="guia-card__meta">{{ g.minutos }} min de lectura</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

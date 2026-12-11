@@ -5,7 +5,7 @@
  * - Ilustraciones y sync.json: se guardan al verlos (los cuentos ya abiertos se ven sin internet).
  * - MP3, admin, herramientas y anuncios: siempre red (no se cachean).
  */
-const VERSION = "v3";
+const VERSION = "v5";
 const STATIC_CACHE = "cuc-static-" + VERSION;
 const PAGES_CACHE = "cuc-pages-" + VERSION;
 const MEDIA_CACHE = "cuc-media-" + VERSION;
@@ -15,6 +15,9 @@ const PRECACHE = [
   "/",
   "/static/css/styles.css",
   "/static/css/tailwind.css",
+  "/static/css/theme.css",
+  "/static/fonts/grandstander-latin-wght-normal.woff2",
+  "/static/fonts/lexend-latin-wght-normal.woff2",
   "/static/js/rewards.js",
   "/static/js/main.js",
   "/static/img/logo.webp",
