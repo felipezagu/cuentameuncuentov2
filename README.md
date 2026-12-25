@@ -131,6 +131,14 @@ El aspecto visual vive en `frontend/static/css/theme.css` (se carga al final y m
 colores y tipografías como variables CSS al inicio del archivo, modo noche por defecto y modo día.
 Tipografías autoalojadas en `frontend/static/fonts/` (Grandstander para títulos, Lexend para texto).
 
+## Ficha de cada cuento
+
+`backend/fichas.py` tiene, por id de cuento: edad, origen, vocabulario, preguntas abiertas y una actividad.
+Es el contenido propio de cada página. Al agregar un cuento, agrega también su ficha.
+
+Para sacar un cuento de la web sin borrarlo, pon `"oculto": true` en `cuentos.json`
+(ojo: exportar desde el panel no incluye los ocultos).
+
 ## Portadas
 
 Las portadas se generan a partir de la primera ilustración propia de cada cuento más su título

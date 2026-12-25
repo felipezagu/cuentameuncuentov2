@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}{{ story.titulo }} — cuento infantil narrado con karaoke | Cuéntame un Cuento{% endblock %}
-{% block meta_description %}{{ story.titulo }}: {{ story.descripcion }} Cuento infantil para leer y escuchar con karaoke, en voz de hombre y mujer, con preguntas de comprensión.{% endblock %}
+{% block meta_description %}{{ story.titulo }}: {{ story.descripcion }} Con texto completo, origen del cuento, vocabulario, preguntas y una actividad.{% endblock %}
 {% block head_extra %}
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ story.titulo }} — Cuéntame un Cuento">
@@ -45,8 +45,9 @@
     <div class="flex items-center gap-2 shrink-0"></div>
   </header>
 
+  <div id="cuento-inicio" class="book-wrapper">
   <div id="countdown-overlay"
-       class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 text-white">
+       class="story-start flex items-center justify-center text-white">
     <div class="text-center px-6">
       <div id="voice-choice-overlay" class="mb-3 hidden">
         <div class="text-xs sm:text-sm font-extrabold">
@@ -88,7 +89,6 @@
     </div>
   </div>
 
-  <div id="cuento-inicio" class="book-wrapper">
     <div class="book-outer">
       <div class="book-spread">
         <div class="book-page book-page-left" id="book-page-cover-host">
@@ -172,60 +172,59 @@
     </a>
   </div>
 
-  <section id="story-editorial" class="mt-6 rounded-2xl border border-slate-200 bg-white/85 shadow-sm p-4 sm:p-5">
-    <h2 class="font-fredoka text-xl font-bold kid-text-main">Guía de lectura del cuento</h2>
-    <p id="story-summary" class="mt-2 text-sm sm:text-base kid-text-main">{{ story.descripcion }}</p>
-    <div class="mt-4 grid sm:grid-cols-3 gap-3">
-      <div class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-3">
-        <h3 class="font-semibold text-indigo-700">Edad sugerida</h3>
-        <p id="story-age" class="mt-1 text-sm kid-text-main">5 a 9 años</p>
-      </div>
-      <div class="rounded-xl border border-amber-100 bg-amber-50/70 p-3">
-        <h3 class="font-semibold text-amber-700">Duración estimada</h3>
-        <p id="story-time" class="mt-1 text-sm kid-text-main">Unos {{ story.minutos }} min ({{ story.palabras }} palabras)</p>
-      </div>
-      <div class="rounded-xl border border-emerald-100 bg-emerald-50/70 p-3">
-        <h3 class="font-semibold text-emerald-700">Tipo de cuento</h3>
-        <p id="story-origin" class="mt-1 text-sm kid-text-main">{% if story.autor %}Adaptación de tradición literaria ({{ story.autor }}){% else %}Cuento tradicional adaptado para lectura infantil{% endif %}</p>
-      </div>
+  {# Texto completo en el HTML, siempre visible: sirve para leer en voz alta, imprimir y para los buscadores. #}
+  <section id="story-fulltext" class="story-panel" aria-labelledby="fulltext-title">
+    <h2 id="fulltext-title">Leer el cuento completo</h2>
+    <p class="story-panel__meta">
+      Unos {{ story.minutos }} min en voz alta{% if story.ficha %}. De {{ story.ficha.edad }}{% endif %}{% if story.autor %}. {{ story.autor }}{% endif %}
+    </p>
+    <div class="story-fulltext">
+      {% for parrafo in story.escenas %}<p>{{ parrafo }}</p>{% endfor %}
     </div>
-    <h3 class="mt-4 font-semibold kid-text-main">Aprendizajes que puede trabajar este cuento</h3>
-    <ul id="story-lessons" class="mt-2 list-disc pl-5 text-sm kid-text-main space-y-1">
-      <li>Comprensión oral y lectora.</li>
-      <li>Vocabulario y secuencia narrativa.</li>
-      <li>Reflexión sobre valores positivos.</li>
+  </section>
+
+  {% if story.ficha %}
+  <section class="story-panel" aria-labelledby="origin-title">
+    <h2 id="origin-title">De dónde viene este cuento</h2>
+    <p>{{ story.ficha.origen }}</p>
+  </section>
+
+  <section class="story-panel" aria-labelledby="words-title">
+    <h2 id="words-title">Palabras para aprender</h2>
+    <dl class="story-words">
+      {% for palabra, significado in story.ficha.palabras %}
+      <div><dt>{{ palabra }}</dt><dd>{{ significado }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  <section class="story-panel" aria-labelledby="talk-title">
+    <h2 id="talk-title">Para conversar después de leer</h2>
+    {% if story.ficha %}
+    <ul class="talk-list">
+      {% for q in story.ficha.conversar %}<li>{{ q }}</li>{% endfor %}
     </ul>
-  </section>
-
-  {# Texto completo en el HTML: lo leen los buscadores (y AdSense) aunque no ejecuten JavaScript,
-     y sirve a papás y profesores para leerlo en voz alta o imprimirlo. #}
-  <section id="story-fulltext" class="mt-6 rounded-2xl border border-slate-200 bg-white/85 shadow-sm p-4 sm:p-5" aria-labelledby="fulltext-title">
-    <details>
-      <summary id="fulltext-title" class="font-fredoka text-xl font-bold kid-text-main cursor-pointer">📖 Leer el cuento completo: {{ story.titulo }}</summary>
-      <div class="story-fulltext mt-3 kid-text-main">
-        {% for parrafo in story.escenas %}<p>{{ parrafo }}</p>{% endfor %}
-      </div>
-      <p class="mt-3 text-xs kid-text-muted">
-        {{ story.palabras }} palabras · {{ story.categoria }}{% if story.autor %} · Basado en {{ story.autor }}{% endif %}
-        {% if story.voces %} · Narrado con voz de {{ story.voces | join(" y ") }}{% endif %}
-      </p>
-    </details>
-  </section>
-
-  {% if story.preguntas %}
-  <section class="mt-6 rounded-2xl border border-slate-200 bg-white/85 shadow-sm p-4 sm:p-5" aria-labelledby="talk-title">
-    <h2 id="talk-title" class="font-fredoka text-xl font-bold kid-text-main">💬 Preguntas para conversar después de leer</h2>
-    <p class="mt-1 text-sm kid-text-muted">Úsalas en casa o en clase para trabajar la comprensión lectora.</p>
-    <ol class="mt-3 list-decimal pl-5 space-y-2 text-sm sm:text-base kid-text-main">
+    {% endif %}
+    {% if story.preguntas %}
+    <h3>Para comprobar la comprensión</h3>
+    <ol class="talk-list talk-list--num">
       {% for q in story.preguntas %}
       <li>
         {{ q.p }}
         {% if q.opciones and q.correcta is not none and q.correcta < q.opciones|length %}
-        <details class="inline-block ml-1"><summary class="text-xs underline cursor-pointer kid-text-muted">ver respuesta</summary><span class="text-sm">{{ q.opciones[q.correcta] }}</span></details>
+        <details><summary>Ver respuesta</summary>{{ q.opciones[q.correcta] }}</details>
         {% endif %}
       </li>
       {% endfor %}
     </ol>
+    {% endif %}
+  </section>
+
+  {% if story.ficha %}
+  <section class="story-panel" aria-labelledby="act-title">
+    <h2 id="act-title">Una actividad para hacer juntos</h2>
+    <p>{{ story.ficha.actividad }}</p>
   </section>
   {% endif %}
 
@@ -268,7 +267,7 @@
 <script src="/static/js/rewards.js?v=1"></script>
 {# Orden importa: state.js declara el estado que usan los demás #}
 {% for f in ["state", "voices", "pages", "player", "quiz", "main", "interact"] %}
-<script src="/static/js/story/{{ f }}.js?v=43"></script>
+<script src="/static/js/story/{{ f }}.js?v=44"></script>
 {% endfor %}
 {% endblock %}
 
