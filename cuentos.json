@@ -161,7 +161,7 @@
     {
       "id": 5,
       "titulo": "Blancanieves",
-      "descripcion": "Una princesa, una manzana y siete enanitos.",
+      "descripcion": "Una princesa huye de una reina celosa y encuentra refugio en la casa de siete enanitos. Cuento de los hermanos Grimm.",
       "portada": "/imagenes/portadas/blancanieves.webp",
       "categoria": "Princesas",
       "autor": "Hermanos Grimm (recopilación)",
@@ -245,7 +245,7 @@
     {
       "id": 7,
       "titulo": "Caperucita Roja",
-      "descripcion": "Un clásico cuento del bosque.",
+      "descripcion": "Una niña cruza el bosque para visitar a su abuelita y se encuentra con un lobo muy astuto. Cuento de Charles Perrault y los hermanos Grimm.",
       "portada": "/imagenes/portadas/caperucitaroja.webp",
       "categoria": "Clásicos",
       "autor": "Charles Perrault (versión clásica)",
@@ -329,7 +329,7 @@
     {
       "id": 9,
       "titulo": "Cenicienta",
-      "descripcion": "Un zapato de cristal y un baile en el palacio.",
+      "descripcion": "Una joven va al baile del palacio con ayuda de su hada madrina, pero debe volver antes de la medianoche. Cuento de Charles Perrault.",
       "portada": "/imagenes/portadas/cenicienta.webp",
       "categoria": "Princesas",
       "autor": "Charles Perrault (versión clásica)",
@@ -719,7 +719,7 @@
     {
       "id": 19,
       "titulo": "El Patito Feo",
-      "descripcion": "Un patito diferente que se convierte en cisne.",
+      "descripcion": "Un patito del que todos se burlan pasa el invierno solo y descubre en primavera quién es de verdad. Cuento de Hans Christian Andersen.",
       "portada": "/imagenes/portadas/elpatitofeo.webp",
       "categoria": "Animales",
       "autor": "Hans Christian Andersen",
@@ -1331,7 +1331,7 @@
     {
       "id": 35,
       "titulo": "Hansel y Gretel",
-      "descripcion": "Dos hermanos perdidos en el bosque.",
+      "descripcion": "Dos hermanos se pierden en el bosque y llegan a una casita de dulces que esconde una trampa. Cuento de los hermanos Grimm.",
       "portada": "/imagenes/portadas/hanselygretel.webp",
       "categoria": "Aventuras",
       "autor": "Hermanos Grimm (recopilación)",
@@ -1415,7 +1415,7 @@
     {
       "id": 37,
       "titulo": "La Bella Durmiente",
-      "descripcion": "Un hechizo de sueño y un beso de amor.",
+      "descripcion": "Una princesa duerme cien años por el hechizo de un hada olvidada. Cuento de Charles Perrault y los hermanos Grimm.",
       "portada": "/imagenes/portadas/labelladurmiente.webp",
       "categoria": "Princesas",
       "autor": "Charles Perrault (versión clásica)",
@@ -1423,67 +1423,56 @@
       "destacado": true,
       "preguntas": [
         {
-          "p": "¿Cómo se llamaba la princesa?",
+          "p": "¿A quién olvidaron invitar a la fiesta?",
           "opciones": [
-            "Blancanieves",
-            "Aurora",
-            "Cenicienta",
-            "Ariel"
+            "Al príncipe",
+            "Al hada más anciana",
+            "A los cocineros",
+            "A la reina"
           ],
           "correcta": 1
         },
         {
-          "p": "¿Con qué se pinchó?",
+          "p": "¿Con qué se pinchó la princesa?",
           "opciones": [
-            "Una aguja",
-            "Una espada",
-            "Una rueca",
-            "Un cuchillo"
+            "Con una rosa",
+            "Con una espada",
+            "Con el huso de una rueca",
+            "Con una aguja"
           ],
           "correcta": 2
         },
         {
-          "p": "¿Qué la despertó?",
+          "p": "¿Cuánto tiempo durmió?",
           "opciones": [
-            "Un hada",
-            "Un beso de amor",
-            "El rey",
-            "Un príncipe"
+            "Una noche",
+            "Un año",
+            "Diez años",
+            "Cien años"
           ],
-          "correcta": 1
+          "correcta": 3
         }
       ],
-      "narraciones": [
-        {
-          "voz": "hombre",
-          "audio": "/imagenes/labelladurmiente/labelladurmientehombre.mp3",
-          "sync": "/imagenes/labelladurmiente/labelladurmientehombre.sync.json"
-        },
-        {
-          "voz": "mujer",
-          "audio": "/imagenes/labelladurmiente/labelladurmientemujer.mp3",
-          "sync": "/imagenes/labelladurmiente/labelladurmientemujer.sync.json"
-        }
-      ],
+      "narraciones": [],
       "escenas": [
         {
           "orden": 1,
-          "texto": "El rey y la reina celebraron el nacimiento de Aurora. Invitaron a las hadas; cada una le dio un don. La bruja Maléfica no fue invitada y lanzó un hechizo: la princesa se pincharía con una rueca y dormiría hasta un beso de amor verdadero. Una hada suavizó el hechizo para que no fuera para siempre.",
+          "texto": "Un rey y una reina deseaban mucho tener una hija. Cuando por fin nació, hicieron una gran fiesta e invitaron a las hadas del reino. Cada una le regaló un don: la bondad, la alegría, una voz hermosa. Pero se olvidaron de invitar a la más anciana. Ella llegó furiosa y dijo: cuando cumpla quince años, la princesa se pinchará con un huso y no despertará jamás.",
           "imagen": "/imagenes/labelladurmiente/01.webp"
         },
         {
           "orden": 2,
-          "texto": "El rey mandó esconder todas las ruecas. Las hadas llevaron a Aurora al bosque con el nombre de Rosa. Allí creció feliz y un día conoció al príncipe Felipe sin saber que estaban prometidos.",
+          "texto": "Todos se asustaron. Faltaba el regalo de un hada joven, que se adelantó y dijo: no puedo borrar el hechizo, pero sí cambiarlo. La princesa no morirá. Dormirá cien años. El rey mandó quemar todas las ruecas. La niña creció feliz, jugando entre los árboles y los animales del bosque.",
           "imagen": "/imagenes/labelladurmiente/02.webp"
         },
         {
           "orden": 3,
-          "texto": "El día de sus dieciséis años Aurora volvió al castillo. Encontró una rueca, tocó el huso y se pinchó. Cayó en un sueño profundo y todo el reino se durmió. Maléfica intentó que el príncipe no llegara.",
+          "texto": "El día en que cumplió quince años, la princesa recorrió el castillo y subió a una torre que no conocía. Allí encontró una rueca. Nunca había visto una. Acercó la mano, se pinchó el dedo y se quedó dormida. Con ella se durmieron el rey, la reina, los cocineros y hasta las moscas de la pared. Alrededor del castillo creció un muro de rosas con espinas.",
           "imagen": "/imagenes/labelladurmiente/03.webp"
         },
         {
           "orden": 4,
-          "texto": "Felipe escapó con la ayuda de las hadas. Llegó al castillo y venció los obstáculos. Maléfica se desvaneció y las espinas se abrieron. Felipe besó a Aurora y ella despertó. Todo el reino despertó con ella. Se casaron y vivieron felices para siempre.",
+          "texto": "Pasaron cien años. Un príncipe escuchó la historia y quiso ver el castillo. Ese día se cumplía el plazo, y las espinas se abrieron para dejarlo pasar. Encontró a la princesa justo cuando ella abría los ojos. Todo el castillo despertó: el fuego se encendió y los cocineros siguieron cocinando. La princesa y el príncipe conversaron toda la tarde, porque ella quería saber qué había pasado en cien años. Con el tiempo se casaron, y a esa fiesta sí invitaron a todas las hadas.",
           "imagen": "/imagenes/labelladurmiente/05.webp"
         }
       ],
@@ -2175,7 +2164,8 @@
       ],
       "ids_antiguos": [
         56
-      ]
+      ],
+      "oculto": true
     },
     {
       "id": 57,
@@ -2254,7 +2244,7 @@
     {
       "id": 59,
       "titulo": "Los Tres Cerditos",
-      "descripcion": "Tres hermanos y un lobo muy soplón.",
+      "descripcion": "Tres hermanos construyen casas de paja, madera y ladrillo, y un lobo las pone a prueba. Cuento tradicional inglés.",
       "portada": "/imagenes/portadas/lostrescerditos.webp",
       "categoria": "Clásicos",
       "autor": "Joseph Jacobs (versión popular inglesa)",
@@ -2570,7 +2560,7 @@
     {
       "id": 67,
       "titulo": "Pinocho",
-      "descripcion": "Un muñeco de madera que quiere ser niño de verdad.",
+      "descripcion": "Una marioneta de madera aprende a decir la verdad y a cuidar a quien la quiere. Novela de Carlo Collodi.",
       "portada": "/imagenes/portadas/pinocho.webp",
       "categoria": "Fantasía",
       "autor": "Carlo Collodi",
@@ -2578,67 +2568,56 @@
       "destacado": true,
       "preguntas": [
         {
-          "p": "¿Qué le crecía a Pinocho al mentir?",
+          "p": "¿Qué le pasaba a Pinocho cuando mentía?",
           "opciones": [
-            "Las orejas",
-            "La nariz",
-            "Los pies",
-            "El pelo"
+            "Le crecían las orejas",
+            "Le crecía la nariz",
+            "Se achicaba",
+            "Perdía la voz"
           ],
           "correcta": 1
         },
         {
-          "p": "¿Quién creó a Pinocho?",
+          "p": "¿Quién le daba consejos?",
           "opciones": [
-            "El hada",
-            "Geppetto",
-            "El zorro",
-            "La ballena"
+            "El Grillo Parlante",
+            "El pez",
+            "Un zorro",
+            "El dueño del teatro"
           ],
-          "correcta": 1
+          "correcta": 0
         },
         {
-          "p": "¿Dónde encontró a su padre?",
+          "p": "¿Cómo salieron del pez?",
           "opciones": [
-            "En el colegio",
-            "En el bosque",
-            "En una ballena",
-            "En el mar"
+            "Le hicieron cosquillas",
+            "Los rescató un barco",
+            "Salieron de puntillas mientras dormía",
+            "El hada los sacó volando"
           ],
           "correcta": 2
         }
       ],
-      "narraciones": [
-        {
-          "voz": "hombre",
-          "audio": "/imagenes/pinocho/pinochohombre.mp3",
-          "sync": "/imagenes/pinocho/pinochohombre.sync.json"
-        },
-        {
-          "voz": "mujer",
-          "audio": "/imagenes/pinocho/pinochomujer.mp3",
-          "sync": "/imagenes/pinocho/pinochomujer.sync.json"
-        }
-      ],
+      "narraciones": [],
       "escenas": [
         {
           "orden": 1,
-          "texto": "Geppetto era un carpintero que no tenía hijos. Talló un muñeco de madera llamado Pinocho. Un hada azul le dio vida y le dijo que sería un niño de verdad si era valiente y sincero. Dejó a Pepito Grillo como su conciencia.",
+          "texto": "Geppetto era un carpintero pobre que vivía solo. Un día talló una marioneta en un trozo de madera y la llamó Pinocho. Apenas la terminó, la marioneta se puso a hablar y a correr por el taller. Un hada le dijo: si aprendes a ser bueno y sincero, algún día serás un niño de verdad. En la pared, un Grillo Parlante le dio su primer consejo: hazle caso a quien te quiere.",
           "imagen": "/imagenes/pinocho/01.webp"
         },
         {
           "orden": 2,
-          "texto": "Pinocho fue al colegio pero se dejó engañar y acabó en un teatro. Cuando mentía le crecía la nariz. El hada lo perdonó. Geppetto salió a buscarlo y fue a parar dentro de una ballena grande.",
+          "texto": "Pinocho no escuchó al Grillo. En vez de ir a la escuela, se fue a un teatro de marionetas. Cuando el hada le preguntó por qué, inventó una mentira y le creció la nariz. Inventó otra y le creció más. Avergonzado, pidió perdón y la nariz volvió a su tamaño. Mientras tanto, Geppetto había salido a buscarlo por todo el mundo.",
           "imagen": "/imagenes/pinocho/02.webp"
         },
         {
           "orden": 3,
-          "texto": "Pinocho entró en la ballena y encontró a Geppetto. Para salir hicieron una fogata; el humo hizo estornudar a la ballena y los expulsó al mar. Nadaron hasta la orilla.",
+          "texto": "Geppetto cruzó el mar en un bote y se lo tragó un pez enorme, grande como una montaña. Pinocho lo supo y se lanzó al agua. El pez también se lo tragó a él. Adentro, junto a un pequeño fuego, encontró a su papá. Esperaron a que el pez se durmiera con la boca abierta, salieron caminando de puntillas y nadaron hasta la orilla.",
           "imagen": "/imagenes/pinocho/03.webp"
         },
         {
           "orden": 4,
-          "texto": "En casa Geppetto estaba muy cansado. Pinocho lo cuidó día y noche. Demostró que era valiente y sincero. El hada premió a Pinocho convirtiéndolo en un niño de verdad. Geppetto y Pepito Grillo estaban muy contentos. La honestidad y el amor hacen que los sueños se cumplan.",
+          "texto": "Geppetto volvió a casa muy débil. Pinocho trabajó cada día para comprarle leche y lo cuidó cada noche. Ya no lo hacía por el premio, sino porque lo quería. Una mañana despertó y se miró las manos: no eran de madera. Era un niño de verdad. Geppetto lo abrazó, y desde la pared el Grillo Parlante cantó de alegría.",
           "imagen": "/imagenes/pinocho/05.webp"
         }
       ],
@@ -2728,7 +2707,7 @@
     {
       "id": 71,
       "titulo": "Ricitos de Oro",
-      "descripcion": "Una niña y tres osos en el bosque.",
+      "descripcion": "Una niña entra sin permiso a la casa de tres osos y prueba su sopa y sus camas. Cuento tradicional inglés.",
       "portada": "/imagenes/portadas/ricitosdeoro.webp",
       "categoria": "Clásicos",
       "autor": "Robert Southey (versión literaria clásica)",

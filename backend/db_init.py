@@ -247,7 +247,8 @@ def load_cuentos_json(path: Path | None = None, reset: bool = False) -> int:
     """
     path = path or (BASE_DIR / "cuentos.json")
     data = json.loads(path.read_text(encoding="utf-8"))
-    cuentos = data.get("cuentos") or []
+    # "oculto": true en cuentos.json = no se publica (p. ej. mientras se rehacen sus ilustraciones)
+    cuentos = [c for c in data.get("cuentos") or [] if not c.get("oculto")]
 
     init_db()
     db = SessionLocal()

@@ -141,7 +141,7 @@ GUIAS = [
 </ol>
 
 <h2>¿Y si un día no tienes tiempo o voz?</h2>
-<p>Para esos días sirven los cuentos narrados. En este sitio cada cuento tiene narración con voz de hombre y de mujer, y el texto se va iluminando palabra por palabra, así tu hijo puede seguir la lectura con los ojos mientras escucha. No reemplaza tu voz, pero es un buen apoyo: pueden escucharlo juntos y conversar después.</p>
+<p>Para esos días sirven los cuentos narrados. En este sitio casi todos los cuentos tienen narración grabada, con voz de hombre y de mujer, y el texto se va iluminando palabra por palabra, así tu hijo puede seguir la lectura con los ojos mientras escucha. No reemplaza tu voz, pero es un buen apoyo: pueden escucharlo juntos y conversar después.</p>
 <p><a href="/cuento/23">El Principito</a> es una buena opción para escuchar en familia: tiene frases que los adultos también disfrutan.</p>
 """,
     },
@@ -204,7 +204,7 @@ GUIAS = [
         "color": "luna",
         "minutos": 4,
         "fecha": "2026-12-10",
-        "cuentos": [37, 51, 55],
+        "cuentos": [37, 51, 71],
         "cuerpo": """
 <p>El cuento antes de dormir es probablemente la costumbre de lectura más fácil de mantener: ya hay un horario, el niño está quieto y es un cierre amable para el día. Si en tu casa todavía no existe, o existió y se perdió, así puedes armarlo.</p>
 
@@ -215,7 +215,7 @@ GUIAS = [
 <p>«Hoy son dos» se dice <em>antes</em> del primero, no cuando piden el tercero. Si lo dejas elegir los dos cuentos, siente que decide algo, y aceptar el límite le cuesta menos.</p>
 
 <h2>Paso 3: baja las luces y el ritmo</h2>
-<p>Luz cálida, voz más baja, lectura más lenta. Para la noche convienen historias tranquilas, con final feliz: <a href="/cuento/37">La Bella Durmiente</a>, <a href="/cuento/51">La Princesa y el Guisante</a> o <a href="/cuento/55">La Sirenita</a>. Los cuentos con lobos y brujas déjalos para la tarde si notas que le cuesta dormirse.</p>
+<p>Luz cálida, voz más baja, lectura más lenta. Para la noche convienen historias tranquilas, con final feliz: <a href="/cuento/37">La Bella Durmiente</a>, <a href="/cuento/51">La Princesa y el Guisante</a> o <a href="/cuento/71">Ricitos de Oro</a>. Los cuentos con lobos y brujas déjalos para la tarde si notas que le cuesta dormirse.</p>
 
 <h2>Paso 4: cierra siempre igual</h2>
 <p>Una frase que se repita cada noche («y colorín colorado…»), un beso y la luz apagada. El cierre fijo evita el «uno más».</p>
@@ -277,7 +277,7 @@ GUIAS = [
 <h2>Detalles prácticos</h2>
 <ul>
   <li><strong>Tamaño de letra:</strong> los botones A− y A+ bajo el cuento agrandan el texto para que se lea desde el fondo de la sala.</li>
-  <li><strong>Voz:</strong> cada cuento tiene narración de hombre y de mujer; alternarlas ayuda a mantener la atención.</li>
+  <li><strong>Voz:</strong> la mayoría de los cuentos tiene narración de hombre y de mujer; alternarlas ayuda a mantener la atención.</li>
   <li><strong>Sin internet estable:</strong> abre los cuentos que vas a usar antes de la clase. Las páginas e ilustraciones ya visitadas quedan guardadas en el navegador; el audio sí necesita conexión.</li>
   <li><strong>Duración:</strong> la mayoría de los cuentos toma entre dos y cinco minutos, así que caben al inicio o al cierre de una clase.</li>
 </ul>

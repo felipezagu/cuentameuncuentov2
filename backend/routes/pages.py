@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 
 from ..config import SITE_URL, STATIC_DIR, templates
 from ..database import SessionLocal
+from ..fichas import FICHAS
 from ..guias import GUIAS
 from ..models import DailyStat, Story, StoryAlias, StoryStat
 from ..stats import bump_daily_visits, bump_story_read, run_in_background, stats_enabled
@@ -91,6 +92,7 @@ def _story_context(story_id: int) -> dict | None:
             "minutos": max(1, round(palabras / 110)),  # lectura en voz alta pausada
             "preguntas": [q for q in preguntas if isinstance(q, dict) and q.get("p")],
             "voces": [n.voz for n in s.narraciones],
+            "ficha": FICHAS.get(s.id),
         }
     finally:
         db.close()
